@@ -5425,14 +5425,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const total = items.length;
     let unlocked = false;
 
-    // Localiza tu botón real de SIGUIENTE TEMA en la página
-    const nextBtn =
-      document.getElementById('next-topic-btn') ||
-      document.querySelector('.next-btn.disabled, a.disabled') ||
-      Array.from(document.querySelectorAll('a, button')).find(
-        (el) => el.textContent && el.textContent.toUpperCase().includes('SIGUIENTE TEMA')
-      );
-
     function playBeep(freq, duration, type = 'sine', vol = 0.03) {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -5460,22 +5452,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (checked === total && !unlocked) {
         unlocked = true;
-        if (nextBtn) {
-          nextBtn.classList.remove('disabled');
-          nextBtn.classList.add('unlocked');
-          nextBtn.removeAttribute('disabled');
-          nextBtn.removeAttribute('aria-disabled');
-          nextBtn.removeAttribute('tabindex');
-        }
         playBeep(587.33, 0.14, 'triangle', 0.04);
         setTimeout(() => playBeep(880, 0.24, 'triangle', 0.045), 95);
       } else if (checked < total && unlocked) {
         unlocked = false;
-        if (nextBtn) {
-          nextBtn.classList.remove('unlocked');
-          nextBtn.classList.add('disabled');
-          nextBtn.setAttribute('aria-disabled', 'true');
-        }
       }
     }
 
@@ -5499,7 +5479,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <span class="nav-label">Anterior</span>
                 <span class="nav-title">← Volver al Temario</span>
             </a>
-            <a href="jerarquia-operaciones.html" class="nav-btn next disabled" id="nextTopicBtn">
+            <a href="fracciones.html" class="nav-btn next">
                 <span class="nav-label">Siguiente Tema</span>
                 <span class="nav-title">Fracciones: simplificacion, suma, resta, multiplicación y división →</span>
             </a>
@@ -5524,7 +5504,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="footer-col">
                 <h4>Síguenos</h4>
                 <ul class="social-links">
-                    <li><a href="http://www.youtube.com/@IngeniaAprende-e6x" target="_blank">YouTube</a></li>
+                    <li><a href="https://www.youtube.com/@IngeniaAprende-e6x" target="_blank">YouTube</a></li>
                     <li><a href="https://www.tiktok.com/@ingenia_aprende?is_from_webapp=1&sender_device=pc" target="_blank">TikTok</a></li>
                     <li><a href="https://www.instagram.com/ingeniayaprende?utm_source=ig_web_button_share_sheet&obrf=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a></li>
                     <li><a href="https://www.facebook.com/profile.php?id=61585189825325" target="_blank">Facebook</a></li>
@@ -6017,21 +5997,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
     // FUNCIONES UTILITARIAS GENERALES
     // ==========================================
-    function checkReadinessStatus() {
-        const checkboxes = document.querySelectorAll('.readiness-check');
-        const nextBtn = document.getElementById('nextTopicBtn');
-        if (!nextBtn || checkboxes.length === 0) return;
-        
-        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
 
-        if (allChecked) {
-            nextBtn.classList.remove('disabled');
-            nextBtn.classList.add('unlocked');
-        } else {
-            nextBtn.classList.remove('unlocked');
-            nextBtn.classList.add('disabled');
-        }
-    }
 
     function copyFormula(text, btn) {
         navigator.clipboard.writeText(text).then(() => {

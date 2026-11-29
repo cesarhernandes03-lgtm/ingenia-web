@@ -2774,3 +2774,23 @@ body {
     object-fit: cover;
     display: block;
 }
+.lesson-nav.animate-on-scroll,
+.lesson-nav {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+#nextTopicBtn.disabled,
+a.nav-btn.next.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+    filter: grayscale(0.35);
+}
+
+#nextTopicBtn.unlocked,
+a.nav-btn.next.unlocked {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    filter: none !important;
+    cursor: pointer !important;
+}

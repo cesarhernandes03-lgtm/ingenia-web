@@ -1,29 +1,122 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Motor KaTeX para renderizar fórmulas matemáticas en alta definición -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Tag Manager / Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M5743XSR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
+    <!-- Motor KaTeX para renderizar fórmulas matemáticas ($$...$$ y $...$) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
-    
-<!-- SEO Principal -->
-     <title>Fracciones: simplificación, suma, resta, multiplicación y división | Ingenia y Aprende</title>
-     <meta name="description" content="Comprende las operaciones con fracciones y simplificación algebraica sin memorizar trucos. Explicación paso a paso y ejercicios prácticos.">
-     <meta name="robots" content="index, follow">
-     <link rel="canonical" href="https://ingenia-web.pages.dev/fracciones.html">
 
-     <!-- Favicon / Logo en pestañas y resultados de Google -->
-<link rel="icon" type="image/png" href="logo ia.png">
-<link rel="shortcut icon" type="image/png" href="logo ia.png">
-<link rel="apple-touch-icon" href="logo ia.png">
+    <!-- SEO e Indexación en Google (ACTUALIZAR POR CADA PÁGINA NUEVA) -->
+    <title>Fracciones: simplificacion, suma, resta, multiplicación y división | Módulo 0 | Ingenia y Aprende</title>
+    <meta name="description" content="Aprende a operar con fracciones: simplificación, suma, resta, multiplicación y división. Ejemplos y ejercicios prácticos.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ingenia-web.pages.dev/fracciones.html">
 
-  <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fracciones | Precálculo | Ingenia y Aprende</title>
+    <!-- Favicon / Logo en pestañas y resultados de Google -->
+    <link rel="icon" type="image/png" href="logo ia.png">
+    <link rel="shortcut icon" type="image/png" href="logo ia.png">
+    <link rel="apple-touch-icon" href="logo ia.png">
+
+    <!-- Estilos globales y tipografía -->
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
-    </head>
+    <!-- Protección contra saltos de scroll por auto-focus al cargar -->
+    <script>
+    (function () {
+        const originalFocus = HTMLElement.prototype.focus;
+        let hasUserInteracted = false;
+
+        const unlockFocus = () => { hasUserInteracted = true; };
+
+        ["pointerdown", "keydown", "touchstart"].forEach((event) => {
+            window.addEventListener(event, unlockFocus, { once: true, capture: true, passive: true });
+        });
+
+        HTMLElement.prototype.focus = function (options) {
+            if (!hasUserInteracted) return;
+            if (options && typeof options === "object") {
+                return originalFocus.call(this, { preventScroll: true, ...options });
+            }
+            return originalFocus.call(this, { preventScroll: true });
+        };
+    })();
+    </script>
+
+    <!-- Estilos base de componentes internos (Tarjetas y Pasos) -->
+    <style>
+        /* Tarjetas de pasos */
+        .ia-step-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px 22px;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .ia-step-card:hover {
+            transform: translateX(4px);
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .ia-step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .ia-step-num {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+        }
+        .ia-step-card:hover .ia-step-num {
+            transform: scale(1.12);
+            background: #2563eb;
+        }
+        .ia-step-final {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 14px;
+            padding: 18px 22px;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .ia-step-num-final {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            background: #16a34a;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+        }
+    </style>
+</head>
 <body>
 
     <!-- Barra de Navegación -->
@@ -38,8 +131,198 @@
         </ul>
     </nav>
 
+    <!-- Encabezado de la Lección -->
+    <header class="lesson-header animate-on-scroll">
+        <div class="lesson-header-content">
+            <div class="breadcrumb">
+                <a href="precalculo.html">Precálculo</a> / <span>Módulo 0</span>
+            </div>
+            <span class="tag">Tema 0.3</span>
+            <h1>Fracciones: simplificacion, suma, resta, multiplicación y división</h1>
+            <p class="lesson-intro">
+                Nivel básico · Lección teórica y práctica
+            </p>
+        </div>
+    </header>
 
-    
+    <!-- Contenedor Principal -->
+    <main class="lesson-container">
 
-  
+        <!-- ========================================================= -->
+        <!-- AQUÍ VA EL CONTENIDO NUEVO DE TU MÓDULO. DUPLICA ESTA PLANTILLA Y PERSONALIZA LOS CAMPOS ENTRE CORCHETES. -->
+        <!-- Puedes usar $$...$$ para fórmulas en bloque o $...$ inline -->
+        <!-- ========================================================= -->
+        <section class="lesson-section animate-on-scroll">
+            <h2>[1. TÍTULO DEL SUBTEMA]</h2>
+            <p>[ESCRIBE AQUÍ LA EXPLICACIÓN TEÓRICA DEL TEMA.]</p>
 
+            <!-- Ejemplo de caja matemática KaTeX -->
+            <div class="example-math-display" style="text-align: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 18px; border-radius: 12px; margin: 20px 0;">
+                <span class="math-expr">$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$</span>
+            </div>
+        </section>
+
+        <!-- Navegación Inferior entre Temas -->
+        <nav class="lesson-nav animate-on-scroll" style="margin-top: 40px;">
+            <a href="[ARCHIVO-TEMA-ANTERIOR].html" class="nav-btn prev">
+                <span class="nav-label">Anterior</span>
+                <span class="nav-title">← [NOMBRE DEL TEMA ANTERIOR]</span>
+            </a>
+            <a href="[ARCHIVO-SIGUIENTE-TEMA].html" class="nav-btn next" id="nextTopicBtn">
+                <span class="nav-label">Siguiente Tema</span>
+                <span class="nav-title">[NOMBRE DEL SIGUIENTE TEMA] →</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer id="contacto" class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3 class="footer-logo-text">Ingenia y Aprende</h3>
+                <p>Educación para estudiantes de ingeniería enfocada en el razonamiento y la aplicación real.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explora</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="precalculo.html">Temario Precálculo</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Síguenos</h4>
+                <ul class="social-links">
+                    <li><a href="https://www.youtube.com/@IngeniaAprende-e6x" target="_blank">YouTube</a></li>
+                    <li><a href="https://www.tiktok.com/@ingenia_aprende?is_from_webapp=1&sender_device=pc" target="_blank">TikTok</a></li>
+                    <li><a href="https://www.instagram.com/ingeniayaprende?utm_source=ig_web_button_share_sheet&obrf=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/profile.php?id=61585189825325" target="_blank">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ingenia y Aprende. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ================================================================= -->
+    <!-- SCRIPTS GLOBALES: SONIDOS WEB AUDIO Y ANIMACIÓN SCROLL -->
+    <!-- ================================================================= -->
+    <script>
+        // 1. Sistema Global de Efectos de Sonido (Web Audio API)
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playCorrectSound() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            } catch (e) {}
+        }
+
+        function playIncorrectSound() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.exponentialRampToValueAtTime(110, now + 0.2);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            } catch (e) {}
+        }
+
+        function playVictorySound() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    const noteTime = now + (idx * 0.09);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, noteTime);
+                    gain.gain.setValueAtTime(0.18, noteTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, noteTime + 0.4);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(noteTime);
+                    osc.stop(noteTime + 0.4);
+                });
+            } catch (e) {}
+        }
+
+        function playBeep(freq, duration, type = 'sine', vol = 0.03) {
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (_) {}
+        }
+
+        // 2. Animaciones al hacer Scroll (IntersectionObserver)
+        document.addEventListener("DOMContentLoaded", () => {
+            const animatedEls = document.querySelectorAll(".animate-on-scroll, .site-footer");
+            const safeObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                        entry.target.classList.add("visible", "is-visible", "active");
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.01,
+                rootMargin: "0px 0px -20px 0px"
+            });
+
+            animatedEls.forEach(el => {
+                if (el.offsetHeight > window.innerHeight * 0.9) {
+                    el.style.opacity = "1";
+                    el.style.transform = "translateY(0)";
+                    el.classList.add("visible", "is-visible", "active");
+                } else {
+                    safeObserver.observe(el);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+```[cite: 8]
